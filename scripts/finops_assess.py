@@ -25,7 +25,20 @@ import json
 import sys
 from pathlib import Path
 
-KB = Path(__file__).resolve().parent.parent / "kb" / "capabilities.json"
+def _datos():
+    """Carpeta de los datos generados (fuentes/raw y kb/capabilities*): la raiz del repositorio.
+    Excepciones: la que indique FINOPS_DATA_DIR, y ~/.claude/finops-framework-data cuando el codigo
+    corre desde la cache de plugins de Claude Code, que se reemplaza en cada actualizacion."""
+    import os
+    raiz = Path(__file__).resolve().parent.parent
+    if os.environ.get("FINOPS_DATA_DIR"):
+        return Path(os.environ["FINOPS_DATA_DIR"])
+    if "/plugins/cache/" in raiz.as_posix():
+        return Path.home() / ".claude" / "finops-framework-data"
+    return raiz
+
+
+KB = _datos() / "kb" / "capabilities.json"
 UMBRAL = 0.75
 NIVELES = ["crawl", "walk", "run"]
 LENTES = ["knowledge", "process", "metrics", "adoption", "automation"]  # FinOps Assessment Guide, escala 0-4
@@ -43,7 +56,7 @@ DOMINIOS_ES = {
 
 def cargar_kb():
     if not KB.exists():
-        sys.exit("Falta kb/capabilities.json. El texto del framework no se distribuye: genérelo con "
+        sys.exit(f"Falta {KB.as_posix()}. El texto del framework no se distribuye: genérelo con "
                  "scripts/scrape_raw.py y scripts/build_kb.py (requiere Playwright).")
     return json.loads(KB.read_text(encoding="utf-8"))
 

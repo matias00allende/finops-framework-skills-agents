@@ -6,7 +6,20 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = "https://www.finops.org/framework/capabilities/"
-OUT = Path(__file__).resolve().parent.parent / "fuentes/raw"
+def _datos():
+    """Carpeta de los datos generados (fuentes/raw y kb/capabilities*): la raiz del repositorio.
+    Excepciones: la que indique FINOPS_DATA_DIR, y ~/.claude/finops-framework-data cuando el codigo
+    corre desde la cache de plugins de Claude Code, que se reemplaza en cada actualizacion."""
+    import os
+    raiz = Path(__file__).resolve().parent.parent
+    if os.environ.get("FINOPS_DATA_DIR"):
+        return Path(os.environ["FINOPS_DATA_DIR"])
+    if "/plugins/cache/" in raiz.as_posix():
+        return Path.home() / ".claude" / "finops-framework-data"
+    return raiz
+
+
+OUT = _datos() / "fuentes/raw"
 OUT.mkdir(parents=True, exist_ok=True)
 
 with sync_playwright() as p:

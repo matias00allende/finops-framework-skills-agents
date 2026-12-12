@@ -29,12 +29,25 @@ Estas funciones no están disponibles en el repositorio. La matriz `kb/cobertura
 
 ## Instalación
 
+### Como plugin
+
+Desde una sesión de Claude Code:
+
+```
+/plugin marketplace add matias00allende/claude-code-skills-toolkit
+/plugin install finops-framework@matias-allende
+```
+
+Las skills quedan con prefijo (`/finops-framework:finops-assessment`) y el agente como `finops-framework:finops-asesor`. La base de conocimiento se genera igual que por copia, con los scripts de la carpeta del plugin, y queda en `~/.claude/finops-framework-data/` para que no se pierda al actualizar el plugin. La variable de entorno `FINOPS_DATA_DIR` indica otra carpeta.
+
+### Por copia
+
 ```
 git clone https://github.com/matias00allende/finops-framework-skills-agents
 python -I finops-framework-skills-agents/install.py
 ```
 
-`install.py` copia las skills y el agente a `~/.claude`, reemplaza el marcador `<FINOPS_HOME>` por la ruta del clon y no sobrescribe archivos existentes salvo con `--forzar`. Requiere Python 3.10 o superior. Después, reinicie Claude Code.
+`install.py` copia las skills y el agente a `~/.claude`, reemplaza el marcador `${CLAUDE_PLUGIN_ROOT}` por la ruta del clon y no sobrescribe archivos existentes salvo con `--forzar`. Requiere Python 3.10 o superior. Después, reinicie Claude Code.
 
 El texto del framework no se redistribuye. Antes del primer uso, genérelo en su equipo. Ejecute estos comandos desde la carpeta del clon:
 

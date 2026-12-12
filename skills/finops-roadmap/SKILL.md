@@ -8,11 +8,11 @@ metadata:
 
 # FinOps Roadmap
 
-Entrada: `resultado.json` generado por `finops_assess.py score` (ver `/finops-assessment`). Si no existe, ofrecer ejecutar el assessment primero; no inventar niveles. El KPI de cada capacidad se lee de `<FINOPS_HOME>/kb/capabilities/<slug>.md`; si falta `kb/capabilities.json`, aplicar el Paso 0 de `/finops-assessment` antes de continuar.
+Entrada: `resultado.json` generado por `finops_assess.py score` (ver `/finops-assessment`). Si no existe, ofrecer ejecutar el assessment primero; no inventar niveles. El KPI de cada capacidad se lee de `${CLAUDE_PLUGIN_ROOT}/kb/capabilities/<slug>.md`; si falta `kb/capabilities.json`, aplicar el Paso 0 de `/finops-assessment` antes de continuar.
 
 ## Procedimiento
 
-1. Listar acciones candidatas: `python -I "<FINOPS_HOME>/scripts/finops_assess.py" plan <resultado.json> --top 6`. Las acciones son los criterios del nivel siguiente en estado `parcial`, `no` o `sin_datos`, copiados de la fuente oficial. Los `sin_datos` son primero una tarea de verificación y no una acción de mejora: confirmarlos antes de planificarlos.
+1. Listar acciones candidatas: `python -I "${CLAUDE_PLUGIN_ROOT}/scripts/finops_assess.py" plan <resultado.json> --top 6`. Las acciones son los criterios del nivel siguiente en estado `parcial`, `no` o `sin_datos`, copiados de la fuente oficial. Los `sin_datos` son primero una tarea de verificación y no una acción de mejora: confirmarlos antes de planificarlos.
 2. Ordenar por tres factores y justificarlo en el informe:
    - **Valor de negocio** (prioridad 1-3 definida en el assessment).
    - **Dependencias** (Recomendado, salvo Reporting & Analytics antes de Anomaly Management, que es ejemplo de la fuente): Data Ingestion y Allocation antes que Reporting, Anomaly Management, Forecasting y Chargeback; Reporting & Analytics antes que KPIs y Unit Economics. Rate Optimization exige un Forecasting razonable para comprometer gasto.

@@ -8,7 +8,7 @@ metadata:
 
 # FinOps para IA
 
-Lee primero `<FINOPS_HOME>/fuentes/ai-for-finops.md` (síntesis con URLs de origen y vacíos marcados) y `fuentes/tooling-estandares.md` (FOCUS, KPIs). No cites cifras de memoria. El paso 4 (`init`) requiere `kb/capabilities.json`; si falta, aplicar el Paso 0 de `/finops-assessment`. El resto de la skill funciona solo con `fuentes/`.
+Lee primero `${CLAUDE_PLUGIN_ROOT}/fuentes/ai-for-finops.md` (síntesis con URLs de origen y vacíos marcados) y `fuentes/tooling-estandares.md` (FOCUS, KPIs). No cites cifras de memoria. El paso 4 (`init`) requiere `kb/capabilities.json`; si falta, aplicar el Paso 0 de `/finops-assessment`. El resto de la skill funciona solo con `fuentes/`.
 
 ## FinOps for AI y AI for FinOps
 
@@ -20,7 +20,7 @@ Lee primero `<FINOPS_HOME>/fuentes/ai-for-finops.md` (síntesis con URLs de orig
 1. Inventariar cargas de IA y su unidad de valor (consulta resuelta, documento resumido). Sin unidad de valor no hay unit economics.
 2. Revisar siete controles base: ownership por proyecto, etiquetado (la clave de asignación de la organización, por ejemplo `Proyecto` o `CostCenter`), registro por llamada con metadatos (equipo, aplicación, modelo, tokens de entrada y salida), umbrales de presupuesto, alertas de anomalía, límites de iteración en agentes y revisión periódica del gasto.
 3. Clasificar cada carga con Big-T: T(1), T(log n), T(n), T(n*k), T(n*k*a), T(infinito). Evaluar si el valor que produce la carga justifica su clase de complejidad.
-4. Crear el cuestionario de las capacidades afectadas (Allocation, Data Ingestion, Anomaly Management, Forecasting, Unit Economics, Usage Optimization, Governance, Policy & Risk) con el motor: `python -I "<FINOPS_HOME>/scripts/finops_assess.py" init --scope "IA" --out <ruta> --caps allocation,data-ingestion,anomaly-management,forecasting,unit-economics,usage-optimization,governance-policy-risk`. Después seguir las etapas Measure y Outcome de `/finops-assessment` (completar el cuestionario y ejecutar `score`) y entregar el resultado a `/finops-roadmap`.
+4. Crear el cuestionario de las capacidades afectadas (Allocation, Data Ingestion, Anomaly Management, Forecasting, Unit Economics, Usage Optimization, Governance, Policy & Risk) con el motor: `python -I "${CLAUDE_PLUGIN_ROOT}/scripts/finops_assess.py" init --scope "IA" --out <ruta> --caps allocation,data-ingestion,anomaly-management,forecasting,unit-economics,usage-optimization,governance-policy-risk`. Después seguir las etapas Measure y Outcome de `/finops-assessment` (completar el cuestionario y ejecutar `score`) y entregar el resultado a `/finops-roadmap`.
 5. Medir en AWS lo que cubre `scripts/aws_evidencia.py` (comando en `/finops-assessment`; allocation, anomalías, presupuestos, ingesta de datos; solo lectura). No mide gasto por modelo ni tokens de Bedrock: para eso, consultar Cost Explorer agrupado por `USAGE_TYPE` o por la clave de etiqueta con `aws-billing-and-cost-management`. Sin etiquetas o perfiles de inferencia por aplicación, el costo queda agregado por servicio; declarar ese límite. Alternativa cuando no hay perfiles por aplicación: los logs de invocación de modelos agrupados por identidad IAM, lo que exige una identidad (rol o usuario) dedicada por herramienta; si varias comparten identidad, el gasto no se puede separar.
 
 ## Recomendaciones por madurez (compilación de las fuentes; no es tabla oficial)

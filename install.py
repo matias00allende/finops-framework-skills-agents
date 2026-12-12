@@ -1,7 +1,7 @@
 """Instala las skills y el agente FinOps en ~/.claude (o en --destino).
 
 Uso: python -I install.py [--destino <dir .claude>] [--forzar]
-Reemplaza el marcador <FINOPS_HOME> por la ruta absoluta de este repositorio. No sobrescribe
+Reemplaza el marcador ${CLAUDE_PLUGIN_ROOT} por la ruta absoluta de este repositorio. No sobrescribe
 archivos existentes salvo con --forzar.
 """
 import argparse
@@ -27,7 +27,7 @@ def main():
         if out.exists():
             out.with_suffix(out.suffix + ".bak").write_bytes(out.read_bytes())
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(src.read_text(encoding="utf-8").replace("<FINOPS_HOME>", home), encoding="utf-8", newline="\n")
+        out.write_text(src.read_text(encoding="utf-8").replace("${CLAUDE_PLUGIN_ROOT}", home), encoding="utf-8", newline="\n")
         print(f"Instalado: {out}")
         n += 1
     print(f"{n} archivo(s) instalado(s). Reinicie Claude Code para cargar las skills.")

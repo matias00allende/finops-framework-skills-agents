@@ -6,8 +6,21 @@ import json
 import re
 from pathlib import Path
 
-RAW = Path(__file__).resolve().parent.parent / "fuentes/raw"
-KB = Path(__file__).resolve().parent.parent / "kb"
+def _datos():
+    """Carpeta de los datos generados (fuentes/raw y kb/capabilities*): la raiz del repositorio.
+    Excepciones: la que indique FINOPS_DATA_DIR, y ~/.claude/finops-framework-data cuando el codigo
+    corre desde la cache de plugins de Claude Code, que se reemplaza en cada actualizacion."""
+    import os
+    raiz = Path(__file__).resolve().parent.parent
+    if os.environ.get("FINOPS_DATA_DIR"):
+        return Path(os.environ["FINOPS_DATA_DIR"])
+    if "/plugins/cache/" in raiz.as_posix():
+        return Path.home() / ".claude" / "finops-framework-data"
+    return raiz
+
+
+RAW = _datos() / "fuentes/raw"
+KB = _datos() / "kb"
 (KB / "capabilities").mkdir(parents=True, exist_ok=True)
 
 SECTIONS = ["Definition", "Maturity Assessment", "Functional Activities",
