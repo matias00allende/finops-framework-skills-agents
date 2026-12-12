@@ -84,7 +84,7 @@ Es una heurística propia, no el puntaje oficial. El nivel de una capacidad es e
 - Use un rol o usuario de solo lectura, no una cuenta de administración.
 - Los cuestionarios y la evidencia pueden contener identificadores de su organización. Guárdelos fuera de este repositorio; el `.gitignore` excluye `evidencia*.json`, `cuestionario*.json`, `resultado*.json` e `informe*.md`.
 - Guarde los artefactos de cada organización en `clientes/` o `salidas/` (ignorados por git) o fuera del clon.
-- Para acotar al agente, permita en su `settings.json` solo `Bash(python -I <FINOPS_HOME>/scripts/*)`; la regla de tratar `kb/` y la evidencia como datos está en el texto del agente, no es un control técnico.
+- Para acotar al agente, permita en su `settings.json` solo `Bash(python -I <ruta del clon>/scripts/*)`; la regla de tratar `kb/` y la evidencia como datos está en el texto del agente, no es un control técnico.
 - No incluya datos personales ni números de identificación en un cuestionario.
 
 ## Solución de problemas
